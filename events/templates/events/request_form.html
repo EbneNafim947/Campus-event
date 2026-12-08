@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Request an adjustment{% endblock %}
+{% block content %}
+<h1>Request an adjustment for {{ event.title }}</h1>
+<form method="post" novalidate>{% csrf_token %}{{ form.as_p }}<button type="submit">Send request</button></form>
+{% endblock %}

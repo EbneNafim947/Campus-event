@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block title %}Events{% endblock %}
+{% block content %}
+<h1>Find accessible campus events</h1>
+<form method="get" class="card">
+<label for="q">Search by title or category</label>
+<input id="q" name="q" value="{{ q }}">
+<fieldset><legend>Must have</legend>
+{% for f in features %}
+<label><input type="checkbox" name="feature" value="{{ f.id }}" {% if f.id in selected %}checked{% endif %}> {{ f.name }}</label>
+{% endfor %}
+</fieldset>
+<p><button type="submit">Apply filters</button> <a href="{% url 'event_list' %}">Clear</a></p>
+</form>
+<p aria-live="polite">{{ events|length }} event{{ events|length|pluralize }} found</p>
+{% for e in events %}
+<article class="card">
+<h2><a href="{% url 'event_detail' e.pk %}">{{ e.title }}</a></h2>
+<p>{{ e.start_time|date:"D j M Y, H:i" }} · {{ e.venue }} · {{ e.category }}</p>
+<p>{% for f in e.features.all %}<span class="tag">{{ f.name }}</span>{% empty %}No accessibility information confirmed yet{% endfor %}</p>
+</article>
+{% empty %}<p>No events match your filters.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}{{ event.title }}{% endblock %}
+{% block content %}
+<h1>{{ event.title }}</h1>
+<p><strong>When:</strong> {{ event.start_time|date:"l j F Y, H:i" }}<br><strong>Where:</strong> {{ event.venue }}<br><strong>Category:</strong> {{ event.category }}</p>
+<p>{{ event.description|linebreaksbr }}</p>
+<h2>Accessibility</h2>
+<ul>{% for f in event.features.all %}<li>{{ f.name }}</li>{% empty %}<li>No accessibility features confirmed yet</li>{% endfor %}</ul>
+<a class="btn" href="{% url 'request_adjustment' event.pk %}">Request an adjustment</a>
+{% endblock %}

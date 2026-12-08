@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Requests for my events{% endblock %}
+{% block content %}
+<h1>Requests for my events</h1>
+{% for r in requests %}
+<div class="card"><h2>{{ r.event.title }}</h2><p>{{ r.student.username }} · {{ r.get_request_type_display }} · <strong>{{ r.get_status_display }}</strong></p>
+<a href="{% url 'respond' r.pk %}">Respond</a></div>
+{% empty %}<p>No requests yet.</p>{% endfor %}
+{% endblock %}

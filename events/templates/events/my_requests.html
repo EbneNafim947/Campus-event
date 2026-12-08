@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}My requests{% endblock %}
+{% block content %}
+<h1>My adjustment requests</h1>
+{% for r in requests %}
+<div class="card"><h2>{{ r.event.title }}</h2><p>{{ r.get_request_type_display }} · Status: <strong>{{ r.get_status_display }}</strong></p>
+{% if r.response %}<p>Organiser response: {{ r.response }}</p>{% endif %}</div>
+{% empty %}<p>You have not made any requests yet.</p>{% endfor %}
+{% endblock %}
