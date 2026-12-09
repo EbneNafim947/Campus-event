@@ -27,3 +27,4 @@ Open http://127.0.0.1:8000/ . Demo logins: `student` and `organiser`, password `
 
 ## Team
 - Dip Mondal ([@Dipmondal01](https://github.com/Dipmondal01)) - developer
+- shifatakondo ([@shifatakondo](https://github.com/shifatakondo)) - tester
