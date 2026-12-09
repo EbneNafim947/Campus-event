@@ -24,3 +24,6 @@ Open http://127.0.0.1:8000/ . Demo logins: `student` and `organiser`, password `
 
 ## Tests
 `python manage.py test` (also runs on GitHub Actions)
+
+## Team
+- Dip Mondal ([@Dipmondal01](https://github.com/Dipmondal01)) - developer
